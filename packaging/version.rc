@@ -1,0 +1,24 @@
+1 ICON "mark.ico"
+1 24 "qplay.manifest"
+1 VERSIONINFO
+FILEVERSION 2,0,2,0
+PRODUCTVERSION 2,0,2,0
+FILEOS 0x40004
+FILETYPE 1
+BEGIN
+ BLOCK "StringFileInfo"
+ BEGIN
+  BLOCK "040904b0"
+  BEGIN
+   VALUE "FileDescription", "QPlay - Original Video Player"
+   VALUE "FileVersion", "2.0.2"
+   VALUE "OriginalFilename", "QPlay.exe"
+   VALUE "ProductName", "QPlay"
+   VALUE "ProductVersion", "2.0.2"
+  END
+ END
+ BLOCK "VarFileInfo"
+ BEGIN
+   VALUE "Translation", 0x409, 1200
+ END
+END

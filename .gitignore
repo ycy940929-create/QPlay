@@ -1,0 +1,18 @@
+/dist/
+/build/
+*.syso
+*.exe
+*.test
+
+__pycache__/
+
+# Local profiles, private configuration and partial downloads
+.env
+.env.*
+session.dat
+.session-*.tmp
+progress.json
+download-folder.txt
+transfers/
+WebView-v2/
+.qplay-*.part

@@ -1,0 +1,24 @@
+mpv 0.42.0 / Windows x86-64
+Copyright © mpv, MPlayer and mplayer2 contributors. See licenses/Copyright.
+The mpv executable is unmodified. It runs as a separate program.
+It comes without warranty. The original archive's license is in LICENSE.GPL.
+
+Release and build
+https://github.com/mpv-player/mpv/releases/tag/v0.42.0
+https://github.com/mpv-player/mpv/releases/download/v0.42.0/mpv-v0.42.0-x86_64-w64-mingw32-full.zip
+ZIP SHA-256  c7d4ff6a67dd33659f71d81efa56335fea2213c7522fd67235f3abf0d9ea1dbd
+EXE SHA-256  dd3e3adb8987bf88fc26d5f7d9cf9b5b096980f86b63698c3b1e2f34c654fe3b
+https://github.com/mpv-player/mpv/blob/v0.42.0/ci/build-mingw64-full.sh
+https://github.com/mpv-player/mpv/blob/v0.42.0/.github/workflows/build.yml
+https://github.com/BtbN/FFmpeg-Builds
+
+Source references
+https://github.com/mpv-player/mpv/tree/b0841e8c4d156b8403dc1876c4cbd9011eb583f3
+https://github.com/FFmpeg/FFmpeg/tree/baa68e68b34e2de912eb7e94342cebd2545f05ed
+
+mpv is GPL-2.0-or-later by default. The linked FFmpeg build reports GPL
+version 3 or later. See licenses/COPYING.GPLv3 and licenses/LICENSE.md.
+Before redistributing the executable, arrange access to the complete
+corresponding source including linked libraries and build instructions
+as required by the applicable licenses. These upstream references alone
+do not constitute a complete source archive.

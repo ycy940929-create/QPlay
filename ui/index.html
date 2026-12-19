@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>原映 · QPlay</title><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4.7a1.9 1.9 0 012.9-1.6l12 7.3a1.9 1.9 0 010 3.2l-12 7.3A1.9 1.9 0 015 19.3Z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 007.5.5l3-3a5 5 0 00-7-7l-1.7 1.7M14 11a5 5 0 00-7.5-.5l-3 3a5 5 0 007 7l1.7-1.7"/></symbol>
+<symbol id="i-return" viewBox="0 0 24 24"><path d="M4 12h16M11 5l-7 7 7 7"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0116 0"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.7"/><path d="M9 9a3 3 0 116 0c0 2.5-3 2.3-3 5m0 3h.01"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M2 6a2 2 0 012-2h5l3 3h8a2 2 0 012 2v9a2 2 0 01-2 2H4a2 2 0 01-2-2zM2 10h20"/></symbol>
+<symbol id="i-movie" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m10 9 5 3-5 3z"/><path d="M5.5 4v16m13-16v16"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M4 5h16M4 11h10M4 17h6m6-3v7l5-3.5z"/></symbol>
+<symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5M3 12h18"/></symbol>
+<symbol id="i-replay" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 119 11 9 9 0 01-8-5"/></symbol>
+<symbol id="i-rate" viewBox="0 0 24 24"><path d="M4 19a10 10 0 1 1 16 0M12 4v2m-7 1.5 1.4 1.4m12.6-1.4-1.4 1.4M12 14l4-4"/><circle cx="12" cy="14" r="1.6"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1.5 1.5 0 001.5 1.5h13A1.5 1.5 0 0020 19v-4"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11" stroke-width="2.4"/></symbol>
+<symbol id="i-power" viewBox="0 0 24 24"><path d="M12 2v9m-5-6a9 9 0 1 0 10 0"/></symbol>
+<symbol id="i-entry" viewBox="0 0 24 24"><path d="M13 4h7v7m0-7-10 10M9 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+</defs></svg>
+<div class="shell">
+<header>
+ <div class="brand"><img src="/mark.svg" alt=""><strong>原映</strong><span>QPLAY</span></div>
+ <div class="top-actions">
+  <button class="quiet" id="openDownloads" title="下载管理" aria-label="下载管理" aria-controls="downloads" aria-pressed="false"><svg><use href="#i-download"/></svg><span>下载管理</span><b id="runningCount" hidden></b></button>
+  <button class="quiet" id="local" aria-label="打开本地原片" title="打开本地原片"><svg><use href="#i-folder"/></svg>打开本地原片</button>
+  <button class="quiet" aria-label="使用帮助" id="help"><svg><use href="#i-help"/></svg>使用帮助</button>
+  <button class="login" id="account" data-state="checking" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-user"/></svg><span>登录验证中</span></button>
+  <button id="exit" class="icon" aria-label="退出程序" title="退出程序"><svg><use href="#i-power"/></svg></button>
+ </div>
+</header>
+ <div id="error" role="alert" hidden><span></span><button class="icon" id="dismiss" aria-label="关闭提示"><svg><use href="#i-close"/></svg></button></div>
+<main id="home">
+ <section class="hero">
+ <svg class="scene" viewBox="0 0 960 262" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+   <radialGradient id="sky" cx=".78" cy=".3" r=".66"><stop stop-color="#979c6d"/><stop offset=".25" stop-color="#486864"/><stop offset=".66" stop-color="#193c40"/><stop offset="1" stop-color="#12252c"/></radialGradient>
+   <linearGradient id="shade"><stop stop-color="#14232a"/><stop offset=".41" stop-color="#14232a" stop-opacity="1"/><stop offset=".69" stop-color="#14232a" stop-opacity="0"/></linearGradient>
+   <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#fffbd0"/><stop offset="1" stop-color="#d8ef98"/></linearGradient>
+   <linearGradient id="fog" x2="0" y2="1"><stop stop-color="#bed688" stop-opacity="0"/><stop offset=".47" stop-color="#c1d88c" stop-opacity=".17"/><stop offset="1" stop-color="#b3dc90" stop-opacity="0"/></linearGradient>
+   <linearGradient id="near" x2="0" y2="1"><stop stop-color="#0c292e"/><stop offset="1" stop-color="#13232a"/></linearGradient>
+   <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".77" numOctaves="3" stitchTiles="stitch"/></filter>
+   <path id="pine" d="M0 0l-2 7 1-.5L-4 13l2-.5L-6 20l3-1-5 8 7-2v5h2v-5l7 2-5-8 3 1-4-7.5 2 .5-3-6.5L2 7z"/>
+  </defs>
+  <rect width="960" height="262" fill="url(#sky)"/>
+  <circle cx="741" cy="87" r="55" fill="url(#sun)"/>
+  <g stroke="#dbf4d5" opacity=".24" stroke-linecap="round"><path d="M614 93h91m-73 5h116m18-24h83m-41-5h65M491 103h93m-35-6h89m139-53h43M400 70h116"/></g>
+  <path fill="#658679" d="M380 138l62-3 51-20 20-12 24 2 42-18 18 7 32 16 13-3 33 12 35 4 31-9 18 1 55-28 18 5 26-6 53 12 49-21v185H380z"/>
+  <path fill="#406960" d="M362 81l49 12 19-2 43 22 18 2 16 8 18-1 12 5 24-8 22 5 28-10 52 23 50-2 67-29 22-2 49-27 28 4 38-18 43-9v208H362z"/>
+  <path fill="#2a5451" d="M351 109l61 13 63-23 45 20 11-2 24 14 79 13 26 10 95-6 37-13 50-20 53-14 27-12 38 4v169H351z"/>
+  <rect y="104" width="960" height="112" fill="url(#fog)"/>
+  <path fill="#1b4144" d="M281 95l134 20 54 15 24-3 64 21 21 3 44 9 12 5 40 12 67-5 73-22 55-19 46-40 45-19v190H281z"/>
+  <g fill="#173a3b" id="forest"></g>
+  <path fill="url(#near)" d="M333 102Q412 108 505 157t215 45q80-14 142-41t98-55v156H333Z"/>
+  <g fill="#0f2d31" id="trees"></g>
+  <g fill="none" stroke="#183938" stroke-width="1.6" stroke-linecap="round"><path d="M630 62q6-2 11 3 4-7 10-8m-54-9q5-1 8 3 2-5 7-6m38 32q4-1 7 2 2-5 6-6"/></g>
+  <rect width="960" height="262" fill="url(#shade)"/>
+  <rect width="960" height="262" filter="url(#grain)" opacity=".085"/>
+ </svg>
+ <div class="intro"><span class="eyebrow">QUARK &nbsp; / &nbsp; ORIGINAL</span><h1>播放夸克原片</h1><p>在线播放，或边下边看，保留原片画质。</p></div>
+ <form id="parse" autocomplete="off">
+  <div class="entry"><svg><use href="#i-link"/></svg><input aria-label="夸克分享链接" id="link" type="text" spellcheck="false" placeholder="粘贴夸克网盘分享链接或分享文案" maxlength="8192" required><button class="paste" type="button" id="paste">粘贴</button><button class="icon" type="button" id="clearInput" title="清空链接" aria-label="清空链接" hidden><svg><use href="#i-close"/></svg></button>
+  <input id="pass" aria-label="提取码（选填）" placeholder="提取码（选填）" maxlength="4" spellcheck="false"></div>
+  <button class="primary" id="resolve" type="submit"><span>解析链接</span><svg><use href="#i-arrow"/></svg></button>
+ </form>
+ </section>
+ <section class="library">
+  <div class="heading"><button class="icon" id="back" hidden title="返回上一层" aria-label="返回上一层"><svg><use href="#i-return"/></svg></button><svg id="listMark"><use href="#i-list"/></svg><h2 id="folder">分享文件</h2><span id="count" hidden></span>
+  <input aria-label="搜索文件" type="search" id="filter" placeholder="搜索当前目录" hidden></div>
+  <div class="empty" id="empty">
+   <svg width="76" height="61" viewBox="0 0 80 64" fill="none"><rect x="14" y="10" width="48" height="37" rx="7" transform="rotate(-12 14 10)" stroke="#445354" fill="#1c272b"/><rect x="10" y="16" width="59" height="40" rx="7" stroke="#657379" fill="#202a2f"/><path d="M11 28h58M24 16l-6 12m21-12-6 12m21-12-6 12m19-10-5 10" stroke="#657379"/><path d="M35 36v12l10-6z" fill="#a4c5ab" stroke="#a4c5ab" stroke-linejoin="round"/></svg>
+   <strong>等待分享链接</strong><p>解析后，在这里选择视频在线播放或边下边看</p>
+  </div>
+  <div id="files"></div>
+ </section>
+</main>
+<section id="downloads" aria-labelledby="downloadsTitle" hidden>
+ <div class="transferHeading">
+  <button id="homeButton" class="icon" title="返回分享文件" aria-label="返回分享文件"><svg><use href="#i-return"/></svg></button>
+  <h1 id="downloadsTitle">下载管理</h1>
+  <span id="totalSpeed" hidden><svg><use href="#i-rate"/></svg><b></b></span>
+ </div>
+ <div class="location">
+  <svg aria-hidden="true"><use href="#i-folder"/></svg>
+  <div><span>默认下载目录</span><b id="folderPath" dir="auto"></b></div>
+  <button class="secondary" id="chooseFolder" aria-label="选择下载目录" title="选择下载目录，仅影响新任务">更改目录</button>
+ </div>
+ <div class="transferTools">
+  <div id="downloadFilters" role="group" aria-label="筛选任务">
+   <button data-filter="all" aria-pressed="true">全部<span>0</span></button>
+   <button data-filter="unfinished" aria-pressed="false">未完成<span>0</span></button>
+   <button data-filter="complete" aria-pressed="false">已完成<span>0</span></button>
+  </div>
+  <small>下载时关闭主窗口，原映会在系统托盘继续运行</small>
+ </div>
+ <div id="taskList"></div>
+ <div id="downloadEmpty" class="empty">
+  <div class="emptyIcon"><svg aria-hidden="true"><use href="#i-download"/></svg></div>
+  <strong>还没有下载任务</strong>
+  <p>在分享文件中选择「边下边看」，即可保存原片。</p>
+  <button class="secondary" id="browseFiles">返回分享文件</button>
+ </div>
+</section>
+<footer><span><i></i> 本机播放</span><span>mpv &nbsp; · &nbsp; QPlay 2.0.2</span></footer>
+</div>
+<dialog id="modal">
+ <button class="icon x" id="close" title="关闭" aria-label="关闭"><svg><use href="#i-close"/></svg></button>
+ <div id="loginView"><h2>扫码登录夸克</h2><p>请使用手机夸克 App 扫码并确认</p><div id="qrBox"><img id="qr" alt="夸克登录二维码" hidden><button class="secondary" id="refresh" hidden>刷新二维码</button></div>
+  <div id="qrState" role="status">正在获取二维码…</div>
+  <small>原映会为当前 Windows 用户加密保存登录信息。下次打开时自动验证，登录有效就无需再次扫码。使用共享电脑时，请在用完后选择「退出登录」。</small>
+ </div>
+ <div id="restoreView" hidden>
+  <h2>恢复夸克登录</h2>
+  <p id="sessionHint" role="status"></p>
+  <div class="confirmActions">
+   <button class="secondary" id="clearLogin">退出登录</button>
+   <button class="primary" id="retryLogin">重试登录</button>
+  </div>
+  <small>退出登录会清除当前 Windows 用户保存的登录信息。</small>
+ </div>
+ <div id="helpView" hidden><h2>使用帮助</h2>
+  <p>粘贴夸克分享文案并解析，选择「在线播放」按需读取原片，或选择「边下边看」将原文件下载到本机。两种方式都保留原始分辨率。</p>
+  <p>关闭播放窗口后下载会继续。打开「下载管理」可更改新任务的保存目录、暂停或继续下载。下载时关闭主窗口会收起到系统托盘，点击右上方电源按钮可退出程序。</p>
+  <p>扫码后，原映会为当前 Windows 用户加密保存登录信息。退出程序后仍会保留，下次启动时自动验证。如需清除，请点击右上角的账号按钮，选择「退出登录」。</p>
+  <p>原映不保存分享链接和提取码。重新打开后，未完成的任务需先解析原分享并进入文件所在目录。登录有效就能直接续传，无需再次扫码。已下载的原片可离线播放。</p>
+  <p>若夸克返回 23018，可点击「打开本地原片」，选择已下载完成的视频。播放本地文件无需扫码。</p>
+  <dl><dt>暂停 / 播放</dt><dd>空格</dd><dt>快退 / 快进</dt><dd>← &nbsp; →</dd><dt>调高 / 调低音量</dt><dd>↑ &nbsp; ↓</dd><dt>全屏</dt><dd>F</dd><dt>切换音轨 / 字幕</dt><dd># &nbsp; / &nbsp; J</dd><dt>结束当前播放</dt><dd>Q</dd></dl>
+  <p>播放控制在独立视频窗口中，关闭该窗口会记住进度。下次解析同一文件，可选择「继续在线播放」或「边下边看」续播。</p>
+  <button class="secondary" id="forget">清除本机播放进度</button></div>
+ <div id="signoutView" hidden><h2>退出夸克登录？</h2><p>将结束播放、暂停下载，并清除当前 Windows 用户保存的登录信息。已下载的文件会保留。下次续传前需重新解析原分享并扫码登录。</p><button class="primary" id="logout">退出登录</button></div>
+ <div id="confirmView" hidden>
+  <h2 id="confirmTitle"></h2>
+  <b id="confirmName" dir="auto"></b>
+  <p id="confirmBody"></p>
+  <div class="confirmActions"><button class="secondary" id="keep">返回</button><button class="primary" id="accept"></button></div>
+ </div>
+</dialog>
+</body></html>
